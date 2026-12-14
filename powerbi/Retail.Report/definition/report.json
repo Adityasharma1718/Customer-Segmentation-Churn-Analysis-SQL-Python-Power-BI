@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "layoutOptimization": "None",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": "5.55",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Corporate",
+      "reportVersionAtImport": "5.55",
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Corporate",
+          "path": "Corporate.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "name": "Scope",
+      "value": "Historical customer analytics on UCI Online Retail II; no affiliation with IKEA. Power BI Desktop validation pending."
+    }
+  ]
+}

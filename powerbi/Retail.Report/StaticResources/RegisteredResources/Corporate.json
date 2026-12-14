@@ -1,0 +1,35 @@
+{
+  "name": "Retail Corporate",
+  "dataColors": [
+    "#008C95",
+    "#4276B9",
+    "#F3B44B",
+    "#9B78B4",
+    "#D76565",
+    "#7F95A7"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#223247",
+  "tableAccent": "#008C95",
+  "good": "#168C65",
+  "neutral": "#E9AE43",
+  "bad": "#C45A5A",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142D4E"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142D4E"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142D4E"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#65758B"
+    }
+  }
+}

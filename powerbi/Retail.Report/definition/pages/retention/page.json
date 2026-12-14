@@ -1,0 +1,402 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "retention",
+  "displayName": "03 Retention and Churn",
+  "displayOption": "FitToPage",
+  "height": 820,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "name": "Scope",
+      "value": "Independent summary views; cross-filter interactions intentionally disabled."
+    }
+  ],
+  "visualInteractions": [
+    {
+      "source": "heading",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churned",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "risk",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pastvalue",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "history",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sensitivity",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "interpretation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lifecycle",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "interpretation",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "churned",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "risk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "pastvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "history",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "lifecycle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "interpretation",
+      "type": "NoFilter"
+    }
+  ]
+}

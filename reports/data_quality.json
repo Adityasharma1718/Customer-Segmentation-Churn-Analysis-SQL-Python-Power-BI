@@ -1,0 +1,53 @@
+{
+  "raw_rows": 1067371,
+  "steps": [
+    {
+      "reason": "exact_duplicate",
+      "removed": 34335,
+      "remaining": 1033036
+    },
+    {
+      "reason": "missing_customer_id",
+      "removed": 235151,
+      "remaining": 797885
+    },
+    {
+      "reason": "invalid_or_missing_invoice_date",
+      "removed": 0,
+      "remaining": 797885
+    },
+    {
+      "reason": "missing_invoice",
+      "removed": 0,
+      "remaining": 797885
+    },
+    {
+      "reason": "cancellation_invoice",
+      "removed": 18390,
+      "remaining": 779495
+    },
+    {
+      "reason": "nonpositive_or_invalid_quantity",
+      "removed": 0,
+      "remaining": 779495
+    },
+    {
+      "reason": "nonpositive_or_invalid_unit_price",
+      "removed": 70,
+      "remaining": 779425
+    }
+  ],
+  "clean_rows": 779425,
+  "excluded_rows": 287946,
+  "reconciles": true,
+  "revenue_definition": "Positive identified-customer sales; excludes cancellations/returns; not net revenue.",
+  "duplicate_definition": "Exact duplicates across all eight normalized business columns, ignoring source_row_id.",
+  "rounding": "Round each quantity * unit_price * 100 to nearest integer (ties to even), then sum integer pence.",
+  "sheets": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "distinct_identified_customers_before_cleaning": 5942,
+  "retained_customers": 5878,
+  "input_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+}

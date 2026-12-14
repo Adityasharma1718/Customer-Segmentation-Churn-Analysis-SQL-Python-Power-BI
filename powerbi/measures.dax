@@ -1,0 +1,44 @@
+// Reference definitions. These measures are already installed in Retail.SemanticModel/model.bim.
+// Do not paste this entire reference as a single DAX measure.
+
+// Customers: Distinct customer IDs, one row per customer in the final snapshot.
+Customers = COUNTROWS(Customers)
+
+// Customers: Positive, customer-identified sales after documented cleaning. Excludes cancellations and returns; not net revenue or profit.
+Positive Sales = SUM(Customers[monetary])
+
+// Customers: Historical positive sales per customer, not forecast lifetime value.
+Average Customer Value = DIVIDE([Positive Sales], [Customers])
+
+// Customers: Customers with more than 90 days since last eligible purchase.
+Churned Customers = SUM(Customers[is_churned])
+
+// Customers: Snapshot inactivity prevalence; not a prediction or a period transition rate.
+Churn Rate = DIVIDE([Churned Customers], [Customers])
+
+// Customers: Average days since last eligible purchase at the fixed dataset snapshot.
+Average Recency = AVERAGE(Customers[recency_days])
+
+// Customers: Mean distinct invoice count per customer.
+Average Frequency = AVERAGE(Customers[frequency])
+
+// Customers: Share of customers with at least two distinct invoices.
+Repeat Purchase Rate = DIVIDE(CALCULATE([Customers], KEEPFILTERS(Customers[frequency] > 1)), [Customers])
+
+// Customers: Early intervention group: 61–90 days inactive.
+Reengagement Candidates = CALCULATE([Customers], KEEPFILTERS(Customers[recency_days] > 60), KEEPFILTERS(Customers[recency_days] <= 90))
+
+// Customers: Past sales from currently inactive customers. This is not forecast revenue lost.
+Churned Historical Sales = CALCULATE([Positive Sales], KEEPFILTERS(Customers[is_churned] = 1))
+
+// Customers: Fixed analysis reference date: one day after the last valid raw transaction date.
+Snapshot Date = MAX(Customers[snapshot_date])
+
+// MonthlySales: Sales by transaction month and transaction country. December 2011 is partial.
+Monthly Positive Sales = SUM(MonthlySales[revenue])
+
+// HistoricalChurn: As-of month end, using only customers and purchases observed by that month. Partial final month excluded.
+Historical Churn Rate = IF(HASONEVALUE(HistoricalChurn[year_month]), DIVIDE(SUM(HistoricalChurn[churned_customers]), SUM(HistoricalChurn[total_customers])), BLANK())
+
+// Sensitivity: Recomputed fixed-snapshot churn at the selected inactivity threshold.
+Threshold Churn Rate = IF(HASONEVALUE(Sensitivity[threshold_days]), DIVIDE(SUM(Sensitivity[churned_customers]), SUM(Sensitivity[total_customers])), BLANK())

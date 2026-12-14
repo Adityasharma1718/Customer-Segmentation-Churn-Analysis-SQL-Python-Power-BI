@@ -1,0 +1,531 @@
+{
+  "name": "RetailAnalytics",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-GB",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": false
+    },
+    "expressions": [
+      {
+        "name": "BaseFolder",
+        "kind": "m",
+        "expression": "\"C:/projects/churn-analytics\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "description": "Repository root. Run python powerbi/configure_data_path.py after downloading the project."
+      }
+    ],
+    "tables": [
+      {
+        "name": "Customers",
+        "lineageTag": "fdf3aa0e-799e-557e-af83-9b39bed7ed67",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "78eaace6-bb68-5255-b6f1-96ea319b7879",
+            "isKey": true
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none",
+            "lineageTag": "6036b82e-846f-5c71-ad36-18f5f0101f77"
+          },
+          {
+            "name": "first_purchase_date",
+            "dataType": "dateTime",
+            "sourceColumn": "first_purchase_date",
+            "summarizeBy": "none",
+            "lineageTag": "2ed6c6ee-27ed-5f68-861d-db5daeb42027",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "last_purchase_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_purchase_date",
+            "summarizeBy": "none",
+            "lineageTag": "91a677e8-6c76-5fec-975b-73c4e2c3248e",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "recency_days",
+            "dataType": "int64",
+            "sourceColumn": "recency_days",
+            "summarizeBy": "none",
+            "lineageTag": "7e532995-a73a-59c1-ad0c-6beb7f1630bf",
+            "isHidden": true
+          },
+          {
+            "name": "frequency",
+            "dataType": "int64",
+            "sourceColumn": "frequency",
+            "summarizeBy": "none",
+            "lineageTag": "e6465634-df77-5f08-8543-77c2c685a471",
+            "isHidden": true
+          },
+          {
+            "name": "monetary",
+            "dataType": "decimal",
+            "sourceColumn": "monetary",
+            "summarizeBy": "none",
+            "lineageTag": "5e88e4f4-e1bd-5410-97f9-2f9c1d7cea8f",
+            "formatString": "£#,##0.00",
+            "isHidden": true
+          },
+          {
+            "name": "tenure_days",
+            "dataType": "int64",
+            "sourceColumn": "tenure_days",
+            "summarizeBy": "none",
+            "lineageTag": "dac28976-275f-53e3-a993-cac00d851f88",
+            "isHidden": true
+          },
+          {
+            "name": "r_score",
+            "dataType": "int64",
+            "sourceColumn": "r_score",
+            "summarizeBy": "none",
+            "lineageTag": "3cfb1a95-6ce6-595b-ab46-ba06d7d37d5a",
+            "isHidden": true
+          },
+          {
+            "name": "f_score",
+            "dataType": "int64",
+            "sourceColumn": "f_score",
+            "summarizeBy": "none",
+            "lineageTag": "82427fd3-8039-5125-88aa-2d36680c3991",
+            "isHidden": true
+          },
+          {
+            "name": "m_score",
+            "dataType": "int64",
+            "sourceColumn": "m_score",
+            "summarizeBy": "none",
+            "lineageTag": "045b48d2-4b86-506c-ac7c-b045827eb4eb",
+            "isHidden": true
+          },
+          {
+            "name": "rfm_score",
+            "dataType": "string",
+            "sourceColumn": "rfm_score",
+            "summarizeBy": "none",
+            "lineageTag": "9fcd40e6-3e8e-5e3d-ac83-d656bc304506"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none",
+            "lineageTag": "b9c29d54-351f-52a7-8f60-f22ce7e74509"
+          },
+          {
+            "name": "is_churned",
+            "dataType": "int64",
+            "sourceColumn": "is_churned",
+            "summarizeBy": "none",
+            "lineageTag": "c8f3b8ad-6403-5e1e-b44f-801772f857d5",
+            "isHidden": true
+          },
+          {
+            "name": "lifecycle_status",
+            "dataType": "string",
+            "sourceColumn": "lifecycle_status",
+            "summarizeBy": "none",
+            "lineageTag": "aa7249d1-1dde-5abe-908a-77890ca50fed"
+          },
+          {
+            "name": "snapshot_date",
+            "dataType": "dateTime",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none",
+            "lineageTag": "2be35e5c-25f2-5971-a4b1-7ce798d73762",
+            "formatString": "dd mmm yyyy"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Customers",
+            "expression": "COUNTROWS(Customers)",
+            "formatString": "#,##0",
+            "description": "Distinct customer IDs, one row per customer in the final snapshot.",
+            "lineageTag": "171ca79c-f7d3-5f64-b6de-901d026b32bf",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Positive Sales",
+            "expression": "SUM(Customers[monetary])",
+            "formatString": "£#,##0.00",
+            "description": "Positive, customer-identified sales after documented cleaning. Excludes cancellations and returns; not net revenue or profit.",
+            "lineageTag": "b0a7c113-1373-596c-83a1-21cd7540b8fa",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Average Customer Value",
+            "expression": "DIVIDE([Positive Sales], [Customers])",
+            "formatString": "£#,##0.00",
+            "description": "Historical positive sales per customer, not forecast lifetime value.",
+            "lineageTag": "d282edf5-6279-552f-b5ca-78128ceb5b09",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Churned Customers",
+            "expression": "SUM(Customers[is_churned])",
+            "formatString": "#,##0",
+            "description": "Customers with more than 90 days since last eligible purchase.",
+            "lineageTag": "620bcc0a-b34d-5615-a9fa-121f0536d548",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Churn Rate",
+            "expression": "DIVIDE([Churned Customers], [Customers])",
+            "formatString": "0.0%",
+            "description": "Snapshot inactivity prevalence; not a prediction or a period transition rate.",
+            "lineageTag": "98035f92-f480-5a69-a193-6d8921c9dc6e",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Average Recency",
+            "expression": "AVERAGE(Customers[recency_days])",
+            "formatString": "0.0",
+            "description": "Average days since last eligible purchase at the fixed dataset snapshot.",
+            "lineageTag": "752f1a9a-0040-596d-972e-799c323b3faf",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Average Frequency",
+            "expression": "AVERAGE(Customers[frequency])",
+            "formatString": "0.0",
+            "description": "Mean distinct invoice count per customer.",
+            "lineageTag": "61f2368a-31d6-505f-9a0c-923ff523b9e9",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Repeat Purchase Rate",
+            "expression": "DIVIDE(CALCULATE([Customers], KEEPFILTERS(Customers[frequency] > 1)), [Customers])",
+            "formatString": "0.0%",
+            "description": "Share of customers with at least two distinct invoices.",
+            "lineageTag": "5d94b55a-cc9d-51be-83b8-6e3fccb42424",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Reengagement Candidates",
+            "expression": "CALCULATE([Customers], KEEPFILTERS(Customers[recency_days] > 60), KEEPFILTERS(Customers[recency_days] <= 90))",
+            "formatString": "#,##0",
+            "description": "Early intervention group: 61–90 days inactive.",
+            "lineageTag": "033c9161-25d1-5755-83f7-9c24e800a441",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Churned Historical Sales",
+            "expression": "CALCULATE([Positive Sales], KEEPFILTERS(Customers[is_churned] = 1))",
+            "formatString": "£#,##0.00",
+            "description": "Past sales from currently inactive customers. This is not forecast revenue lost.",
+            "lineageTag": "b8175c41-6065-5dee-b31e-e0bd23eaabde",
+            "displayFolder": "Key metrics"
+          },
+          {
+            "name": "Snapshot Date",
+            "expression": "MAX(Customers[snapshot_date])",
+            "formatString": "dd mmm yyyy",
+            "description": "Fixed analysis reference date: one day after the last valid raw transaction date.",
+            "lineageTag": "751fd0eb-6e6c-5028-a01c-fa5919ed566a",
+            "displayFolder": "Key metrics"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(BaseFolder & \"/data/processed/customer_rfm.csv\"),",
+                "        [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {",
+                "        {\"customer_id\", type text},",
+                "        {\"country\", type text},",
+                "        {\"first_purchase_date\", type date},",
+                "        {\"last_purchase_date\", type date},",
+                "        {\"recency_days\", Int64.Type},",
+                "        {\"frequency\", Int64.Type},",
+                "        {\"monetary\", Currency.Type},",
+                "        {\"tenure_days\", Int64.Type},",
+                "        {\"r_score\", Int64.Type},",
+                "        {\"f_score\", Int64.Type},",
+                "        {\"m_score\", Int64.Type},",
+                "        {\"rfm_score\", type text},",
+                "        {\"segment\", type text},",
+                "        {\"is_churned\", Int64.Type},",
+                "        {\"lifecycle_status\", type text},",
+                "        {\"snapshot_date\", type date}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "MonthlySales",
+        "lineageTag": "655c6018-1c4e-514e-a464-c5413fc216fc",
+        "columns": [
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none",
+            "lineageTag": "599e6ffb-8a3b-5ad3-9359-479817f31d50"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none",
+            "lineageTag": "27cee7ad-744a-5338-ba4f-075855631d02"
+          },
+          {
+            "name": "revenue",
+            "dataType": "decimal",
+            "sourceColumn": "revenue",
+            "summarizeBy": "none",
+            "lineageTag": "59f35079-2e33-58bf-b36b-b2629c8185ee",
+            "formatString": "£#,##0.00",
+            "isHidden": true
+          },
+          {
+            "name": "orders",
+            "dataType": "int64",
+            "sourceColumn": "orders",
+            "summarizeBy": "none",
+            "lineageTag": "02dfee7c-72b4-53e9-bd2b-5b98e6d5cc2a",
+            "isHidden": true
+          },
+          {
+            "name": "active_customers",
+            "dataType": "int64",
+            "sourceColumn": "active_customers",
+            "summarizeBy": "none",
+            "lineageTag": "56e586c1-280c-503b-a4eb-1bb431355801",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Monthly Positive Sales",
+            "expression": "SUM(MonthlySales[revenue])",
+            "formatString": "£#,##0.00",
+            "description": "Sales by transaction month and transaction country. December 2011 is partial.",
+            "lineageTag": "f07879e0-2731-5cc8-ae89-89508de73352",
+            "displayFolder": "Key metrics"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "MonthlySales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(BaseFolder & \"/data/processed/monthly_sales.csv\"),",
+                "        [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {",
+                "        {\"year_month\", type text},",
+                "        {\"country\", type text},",
+                "        {\"revenue\", Currency.Type},",
+                "        {\"orders\", Int64.Type},",
+                "        {\"active_customers\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "HistoricalChurn",
+        "lineageTag": "324eeaf6-a61b-5b7b-b82d-b3e91c5b0cb6",
+        "columns": [
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none",
+            "lineageTag": "78f11ab1-4464-5f77-aba5-ee94e51aec9c"
+          },
+          {
+            "name": "as_of_date",
+            "dataType": "dateTime",
+            "sourceColumn": "as_of_date",
+            "summarizeBy": "none",
+            "lineageTag": "db1b49d5-9f2c-5211-aa52-5a2950bd605c",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "total_customers",
+            "dataType": "int64",
+            "sourceColumn": "total_customers",
+            "summarizeBy": "none",
+            "lineageTag": "8bf7fb78-e8f2-5aa9-94d4-4781ed469631",
+            "isHidden": true
+          },
+          {
+            "name": "churned_customers",
+            "dataType": "int64",
+            "sourceColumn": "churned_customers",
+            "summarizeBy": "none",
+            "lineageTag": "42798895-1002-5a1b-976e-2dedfd3fff9b",
+            "isHidden": true
+          },
+          {
+            "name": "churn_rate",
+            "dataType": "double",
+            "sourceColumn": "churn_rate",
+            "summarizeBy": "none",
+            "lineageTag": "80d8d916-8a29-5a78-8746-f33445254c64",
+            "formatString": "0.0%",
+            "isHidden": true
+          },
+          {
+            "name": "threshold_days",
+            "dataType": "int64",
+            "sourceColumn": "threshold_days",
+            "summarizeBy": "none",
+            "lineageTag": "4108d638-fc15-5485-a0f5-67de8322f70a",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Historical Churn Rate",
+            "expression": "IF(HASONEVALUE(HistoricalChurn[year_month]), DIVIDE(SUM(HistoricalChurn[churned_customers]), SUM(HistoricalChurn[total_customers])), BLANK())",
+            "formatString": "0.0%",
+            "description": "As-of month end, using only customers and purchases observed by that month. Partial final month excluded.",
+            "lineageTag": "4dbd022f-2c49-50c3-89bd-07b2727771cf",
+            "displayFolder": "Key metrics"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "HistoricalChurn",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(BaseFolder & \"/data/processed/historical_churn.csv\"),",
+                "        [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {",
+                "        {\"year_month\", type text},",
+                "        {\"as_of_date\", type date},",
+                "        {\"total_customers\", Int64.Type},",
+                "        {\"churned_customers\", Int64.Type},",
+                "        {\"churn_rate\", type number},",
+                "        {\"threshold_days\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sensitivity",
+        "lineageTag": "947899ba-1cd0-54fa-bd9e-e75eabdf8eef",
+        "columns": [
+          {
+            "name": "threshold_days",
+            "dataType": "int64",
+            "sourceColumn": "threshold_days",
+            "summarizeBy": "none",
+            "lineageTag": "f15ca6ce-1c6a-5448-96a1-0a08b41653cb",
+            "isHidden": true
+          },
+          {
+            "name": "churned_customers",
+            "dataType": "int64",
+            "sourceColumn": "churned_customers",
+            "summarizeBy": "none",
+            "lineageTag": "55c1f321-058f-557f-a9c2-de13900a9414",
+            "isHidden": true
+          },
+          {
+            "name": "total_customers",
+            "dataType": "int64",
+            "sourceColumn": "total_customers",
+            "summarizeBy": "none",
+            "lineageTag": "fd321ac5-700d-59a8-bde1-9d628c9b243a",
+            "isHidden": true
+          },
+          {
+            "name": "churn_rate",
+            "dataType": "double",
+            "sourceColumn": "churn_rate",
+            "summarizeBy": "none",
+            "lineageTag": "3d453ffc-6954-5b38-895f-d415937bda1b",
+            "formatString": "0.0%",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Threshold Churn Rate",
+            "expression": "IF(HASONEVALUE(Sensitivity[threshold_days]), DIVIDE(SUM(Sensitivity[churned_customers]), SUM(Sensitivity[total_customers])), BLANK())",
+            "formatString": "0.0%",
+            "description": "Recomputed fixed-snapshot churn at the selected inactivity threshold.",
+            "lineageTag": "a626f135-9667-5c29-86d6-36302b3fe4f1",
+            "displayFolder": "Key metrics"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sensitivity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(BaseFolder & \"/data/processed/churn_sensitivity.csv\"),",
+                "        [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {",
+                "        {\"threshold_days\", Int64.Type},",
+                "        {\"churned_customers\", Int64.Type},",
+                "        {\"total_customers\", Int64.Type},",
+                "        {\"churn_rate\", type number}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"BaseFolder\", \"Customers\", \"MonthlySales\", \"HistoricalChurn\", \"Sensitivity\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

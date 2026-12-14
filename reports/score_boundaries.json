@@ -1,0 +1,50 @@
+{
+  "r_score": {
+    "source": "recency_days",
+    "quantiles": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "edges": [
+      20.0,
+      59.0,
+      190.0,
+      411.0
+    ],
+    "reverse": true
+  },
+  "f_score": {
+    "source": "frequency",
+    "quantiles": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "edges": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "reverse": false
+  },
+  "m_score": {
+    "source": "monetary",
+    "quantiles": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "edges": [
+      285.576,
+      609.2120000000001,
+      1220.902,
+      2910.0820000000003
+    ],
+    "reverse": false
+  }
+}

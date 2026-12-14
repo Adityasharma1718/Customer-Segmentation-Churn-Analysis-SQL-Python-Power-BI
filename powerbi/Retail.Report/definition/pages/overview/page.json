@@ -1,0 +1,492 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "overview",
+  "displayName": "01 Executive Overview",
+  "displayOption": "FitToPage",
+  "height": 820,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "name": "Scope",
+      "value": "Independent summary views; cross-filter interactions intentionally disabled."
+    }
+  ],
+  "visualInteractions": [
+    {
+      "source": "heading",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heading",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "customers",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "sales",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "churn",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "value",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mix",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "snapshot",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "footer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "customers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "churn",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "snapshot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "footer",
+      "target": "scope",
+      "type": "NoFilter"
+    }
+  ]
+}
